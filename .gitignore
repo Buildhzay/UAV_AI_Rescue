@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Dữ liệu sinh ra khi chạy
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/snapshots/
+data/benchmarks/
+# Giữ video demo mô phỏng nhỏ (tạo lại được bằng scripts/make_demo_video.py)
+# Model & dataset không đưa vào Git (nặng)
+models/*.pt
+models/*.onnx
+models/*.engine
+datasets/*
+!datasets/README.md
+runs/
+*.log

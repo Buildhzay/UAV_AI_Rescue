@@ -1,0 +1,27 @@
+# ===== Lõi (bắt buộc để chạy hệ thống) =====
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.5
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11              # thuật toán Hungarian cho tracker
+opencv-python>=4.8       # hoặc opencv-python-headless trên server không có màn hình
+python-dotenv>=1.0       # tùy chọn: đọc file .env
+websockets>=12.0         # WebSocket cho uvicorn + UAV client
+
+# ===== AI: YOLOv8 (backend chính) =====
+# Cài PyTorch trước theo hướng dẫn tại https://pytorch.org/get-started/locally/
+# (CPU: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+#  GPU NVIDIA: chọn đúng phiên bản CUDA trên trang trên)
+torch>=2.1
+torchvision>=0.16
+ultralytics>=8.1
+
+# ===== Tối ưu mô hình (tùy chọn, dùng cho scripts/export_model.py) =====
+onnx>=1.15
+onnxruntime>=1.17        # GPU NVIDIA: dùng onnxruntime-gpu thay thế
+# tensorrt                # chỉ khi có GPU NVIDIA + CUDA (xem README)
+
+# ===== Kiểm thử =====
+pytest>=8.0
+httpx>=0.27              # TestClient của FastAPI

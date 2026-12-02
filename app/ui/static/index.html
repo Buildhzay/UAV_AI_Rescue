@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UAV AI Rescue — Command Center</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23e5484d'/><path d='M8 16h16M16 8v16' stroke='white' stroke-width='4'/></svg>">
+  <!-- Leaflet (bản đồ). Nếu không có Internet, giao diện tự chuyển sang bản đồ dự phòng (canvas). -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">✚</div>
+      <div><div class="brand-title">UAV AI RESCUE</div><div class="brand-sub">Command Center</div></div>
+    </div>
+    <nav id="nav">
+      <a data-page="dashboard" class="active"><span class="ico">◧</span>Dashboard</a>
+      <a data-page="live"><span class="ico">◉</span>Live Monitoring</a>
+      <a data-page="victims"><span class="ico">⚑</span>Victim Detection <b class="badge" id="nav-victims">0</b></a>
+      <a data-page="map"><span class="ico">⌖</span>Rescue Map</a>
+      <a data-page="missions"><span class="ico">⬈</span>Rescue Missions <b class="badge warn" id="nav-missions">0</b></a>
+      <a data-page="history"><span class="ico">☰</span>Flight History</a>
+      <a data-page="performance"><span class="ico">⚡</span>AI Model Performance</a>
+      <a data-page="settings"><span class="ico">⚙</span>System Settings</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="sim-flag" id="sim-flag" title="Tọa độ và telemetry UAV là dữ liệu mô phỏng">● DỮ LIỆU GPS MÔ PHỎNG</div>
+      <div class="muted small">YOLOv8 · OpenCV · FastAPI</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="session-box">
+        <span class="dot" id="session-dot"></span>
+        <div>
+          <div class="label">PHIÊN TRINH SÁT</div>
+          <div class="value" id="session-label">Chưa bắt đầu</div>
+        </div>
+      </div>
+      <div class="top-metrics">
+        <div class="tm"><div class="label">LINK UAV</div><div class="value" id="tm-link">—</div></div>
+        <div class="tm"><div class="label">PIN</div><div class="value" id="tm-battery">—</div></div>
+        <div class="tm"><div class="label">ĐỘ CAO</div><div class="value" id="tm-alt">—</div></div>
+        <div class="tm"><div class="label">FPS AI</div><div class="value" id="tm-fps">—</div></div>
+        <div class="tm"><div class="label">ĐỘ TRỄ</div><div class="value" id="tm-lat">—</div></div>
+        <div class="tm"><div class="label">DETECTOR</div><div class="value" id="tm-backend">—</div></div>
+      </div>
+      <div class="top-actions">
+        <span class="ws-state" id="ws-state" title="Kết nối giao diện ↔ trung tâm">● WS</span>
+        <button class="btn primary" id="btn-start">▶ Bắt đầu phiên</button>
+        <button class="btn danger hidden" id="btn-stop">■ Kết thúc phiên</button>
+      </div>
+    </header>
+
+    <div class="emergency hidden" id="emergency">
+      <span class="em-icon">⚠</span><span id="emergency-text"></span>
+      <button class="btn small ghost" id="emergency-ack">Đã nhận</button>
+    </div>
+    <div class="warn-strip hidden" id="warn-strip"></div>
+
+    <section class="page" id="page-dashboard"></section>
+    <section class="page hidden" id="page-live"></section>
+    <section class="page hidden" id="page-victims"></section>
+    <section class="page hidden" id="page-map"></section>
+    <section class="page hidden" id="page-missions"></section>
+    <section class="page hidden" id="page-history"></section>
+    <section class="page hidden" id="page-performance"></section>
+    <section class="page hidden" id="page-settings"></section>
+  </main>
+</div>
+
+<div class="drawer hidden" id="drawer"><div class="drawer-inner" id="drawer-inner"></div></div>
+<div class="toasts" id="toasts"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
